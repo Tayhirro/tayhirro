@@ -4,8 +4,9 @@
 
 **Agent Harness · Sandbox · Agent Infra — 正在系统学习**
 
+<a href="https://tayhirro.github.io/harness-notes/"><strong>学习站 / Harness Notes</strong></a> ·
 <a href="https://tayhirro.github.io/"><strong>博客 / Blog</strong></a> ·
-<a href="https://github.com/Tayhirro/Database/tree/main/agent"><strong>Agent 笔记库 / Notes</strong></a> ·
+<a href="https://github.com/Tayhirro/Database/tree/main/agent"><strong>笔记库 / Vault</strong></a> ·
 <a href="https://github.com/Tayhirro/ResearchLens"><strong>ResearchLens</strong></a>
 
 </div>
@@ -47,10 +48,14 @@
 还没写的是：sandbox 隔离的具体实现、runtime 的生命周期 / 调度 / 并发控制、容器与资源限制。
 <br><i>What is missing: sandbox isolation internals, runtime lifecycle / scheduling / concurrency, container and resource limits.</i>
 
+按 harness 视角整理好的阅读入口在 **[Harness Notes](https://tayhirro.github.io/harness-notes/)**，内容从这个仓库同步，待补清单见 [gaps](https://tayhirro.github.io/harness-notes/gaps)。
+<br><i>A harness-oriented reading entry point lives at <a href="https://tayhirro.github.io/harness-notes/">Harness Notes</a>, synced from this vault.</i>
+
 ## 🔨 在做的东西 · Projects
 
 | 项目 | 说明 |
 |------|------|
+| [**harness-notes**](https://github.com/Tayhirro/harness-notes) | Agent Harness / Sandbox / Agent Infra 学习站，内容从 `Database` 同步 |
 | [**ResearchLens**](https://github.com/Tayhirro/ResearchLens) | 把论文和系统设计转成研究洞察：因果分析、证据检查、可迁移原则 |
 | [**fl-native-bridge**](https://github.com/Tayhirro/fl-native-bridge) | FL Studio 引擎的原生 C 桥接，暴露为 MCP 工具 |
 | [**BUPT_DNS_Server**](https://github.com/Tayhirro/BUPT_DNS_Server) | DNS 服务器实现 |
