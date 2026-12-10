@@ -1,0 +1,88 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect stats
+        id: stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          user="${{ github.repository_owner }}"
+          notes_repo="$user/Database"
+
+          repos=$(gh api "users/$user" -q '.public_repos')
+          followers=$(gh api "users/$user" -q '.followers')
+
+          gh api "repos/$notes_repo/git/trees/HEAD?recursive=1" > tree.json
+          truncated=$(jq -r '.truncated' tree.json)
+          if [ "$truncated" = "true" ]; then
+            echo "::error::tree truncated, note counts would be wrong"
+            exit 1
+          fi
+
+          notes=$(jq '[.tree[] | select(.type=="blob" and (.path | endswith(".md")) and ((.path | startswith(".claude/")) | not))] | length' tree.json)
+          agent_notes=$(jq '[.tree[] | select(.type=="blob" and (.path | endswith(".md")) and (.path | startswith("agent/")))] | length' tree.json)
+
+          today=$(date -u +%Y-%m-%d)
+
+          {
+            echo "repos=$repos"
+            echo "followers=$followers"
+            echo "notes=$notes"
+            echo "agent_notes=$agent_notes"
+            echo "today=$today"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Rewrite stats block
+        env:
+          REPOS: ${{ steps.stats.outputs.repos }}
+          FOLLOWERS: ${{ steps.stats.outputs.followers }}
+          NOTES: ${{ steps.stats.outputs.notes }}
+          AGENT_NOTES: ${{ steps.stats.outputs.agent_notes }}
+          TODAY: ${{ steps.stats.outputs.today }}
+        run: |
+          set -euo pipefail
+
+          {
+            printf '| 公开仓库<br><sub>Public repos</sub> | 关注者<br><sub>Followers</sub> | 笔记 Markdown<br><sub>Notes</sub> | Agent 专题笔记<br><sub>Agent notes</sub> |\n'
+            printf '| :---: | :---: | :---: | :---: |\n'
+            printf '| **%s** | **%s** | **%s** | **%s** |\n' "$REPOS" "$FOLLOWERS" "$NOTES" "$AGENT_NOTES"
+            printf '\n'
+            printf '<p align="center"><sub>最后更新 / Last updated · %s · 由 GitHub Actions 自动更新</sub></p>\n' "$TODAY"
+          } > block.md
+
+          awk '
+            /<!-- STATS:START -->/ { print; while ((getline line < "block.md") > 0) print line; close("block.md"); skip=1; next }
+            /<!-- STATS:END -->/   { skip=0 }
+            !skip                   { print }
+          ' README.md > README.new.md
+
+          mv README.new.md README.md
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet README.md; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update profile stats"
+          git push
