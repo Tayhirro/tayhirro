@@ -27,20 +27,25 @@
 
 `Database/agent/` 下的知识库结构（79 篇 markdown）：
 
-| 模块 | 内容 |
-|------|------|
-| [`llm/`](https://github.com/Tayhirro/Database/tree/main/agent/llm) | LLM 基座：Transformer 结构、训练范式、post-training、推理、上下文、tokenization、scaling |
-| [`memory/`](https://github.com/Tayhirro/Database/tree/main/agent/memory) | 短期 / 长期 / 外部记忆 |
-| [`planning/`](https://github.com/Tayhirro/Database/tree/main/agent/planning) | 任务分解、搜索、反思 |
-| [`tool/`](https://github.com/Tayhirro/Database/tree/main/agent/tool) | 工具调用、MCP、代码执行 |
-| [`action/`](https://github.com/Tayhirro/Database/tree/main/agent/action) | 行动执行与环境交互 |
-| [`perception/`](https://github.com/Tayhirro/Database/tree/main/agent/perception) | 多模态输入处理 |
-| [`multi-agent/`](https://github.com/Tayhirro/Database/tree/main/agent/multi-agent) | 多智能体协作、编排框架 |
-| [`evaluation/`](https://github.com/Tayhirro/Database/tree/main/agent/evaluation) | Agent 评估基准与方法 |
-| [`safety/`](https://github.com/Tayhirro/Database/tree/main/agent/safety) | 安全、对齐、可控性 |
+| 模块 | 篇数 | 状态 |
+|------|:---:|------|
+| [`llm/`](https://github.com/Tayhirro/Database/tree/main/agent/llm) | 53 | Transformer 结构、MoE、Norm、RoPE、训练范式、post-training |
+| [`multi-agent/`](https://github.com/Tayhirro/Database/tree/main/agent/multi-agent) | 5 | 综述 110KB、总结 35KB、编排框架 18KB |
+| [`tool/`](https://github.com/Tayhirro/Database/tree/main/agent/tool) | 2 | **harness 核心**：七层模型 + Function Calling / MCP / SWE-ReX / ACI 层级区分 |
+| [`safety/`](https://github.com/Tayhirro/Database/tree/main/agent/safety) | 3 | 输出契约边界：执行授权、隐藏推理、上下文回写 |
+| [`具身智能/`](https://github.com/Tayhirro/Database/tree/main/agent/具身智能) · [`自动驾驶/`](https://github.com/Tayhirro/Database/tree/main/agent/自动驾驶) | 4 | 总结与范式梳理 |
+| `memory/` `planning/` `action/` `perception/` `evaluation/` | 9 | 只有索引，条目还没写 |
 
-> Harness / Sandbox / Agent Infra 的笔记正在补，目前这块还是空的。
-> <br><i>Notes on harness, sandbox and agent infra are still being written — that part is empty for now.</i>
+### Harness 相关笔记在哪
+
+这块笔记**已经有了，只是没叫 harness 这个名字**：
+
+- [`tool/README.md`](https://github.com/Tayhirro/Database/blob/main/agent/tool/README.md) — 七层模型里的「Agent 编排层」（主循环、状态、重试、trajectory）和「执行环境层」（sandbox、shell session、runtime）就是 harness 的主体
+- [`multi-agent/orchestration/`](https://github.com/Tayhirro/Database/blob/main/agent/multi-agent/orchestration/MAS-Orchestration-Framework.md) — 编排层五单元：Planning / Policy / Execution & Control / State & Knowledge / Quality & Operations
+- [`safety/OutputContractBoundary.md`](https://github.com/Tayhirro/Database/blob/main/agent/safety/OutputContractBoundary.md) — 模型输出如何变成执行授权，边界怎么划
+
+还没写的是：sandbox 隔离的具体实现、runtime 的生命周期 / 调度 / 并发控制、容器与资源限制。
+<br><i>What is missing: sandbox isolation internals, runtime lifecycle / scheduling / concurrency, container and resource limits.</i>
 
 ## 🔨 在做的东西 · Projects
 
