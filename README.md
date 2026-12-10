@@ -58,7 +58,6 @@
 | [**harness-notes**](https://github.com/Tayhirro/harness-notes) | Agent Harness / Sandbox / Agent Infra 学习站，内容从 `Database` 同步 |
 | [**ResearchLens**](https://github.com/Tayhirro/ResearchLens) | 把论文和系统设计转成研究洞察：因果分析、证据检查、可迁移原则 |
 | [**fl-native-bridge**](https://github.com/Tayhirro/fl-native-bridge) | FL Studio 引擎的原生 C 桥接，暴露为 MCP 工具 |
-| [**BUPT_DNS_Server**](https://github.com/Tayhirro/BUPT_DNS_Server) | DNS 服务器实现 |
 
 ## 📊 基本数据 · By the Numbers
 
